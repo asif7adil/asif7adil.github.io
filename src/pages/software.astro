@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ext from '../components/Ext.astro';
+const projects = await Promise.all((await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+---
+<Base title="Software and data" description="Open-source software, models and reproducible analysis code by Asif Adil for single-cell genomics and transplantation research." intro="Code behind the papers, released so that others can check it, reuse it and improve on it.">
+  <div class="wrap section" style="padding-top:2.5rem">
+    {projects.map((p) => (
+      <article class="project">
+        <div><h2>{p.title}</h2><p class="kind">{p.category}, {p.year}{p.status !== 'published' && ` (${p.status})`}</p></div>
+        <div>
+          <p><strong>{p.tagline}</strong></p><p.Content />
+          <dl><dt>Application</dt><dd>{p.application}</dd><dt>My role</dt><dd>{p.contribution}</dd>{p.languages.length > 0 && <><dt>Built with</dt><dd>{p.languages.join(', ')}</dd></>}{p.license && <><dt>License</dt><dd>{p.license}</dd></>}{p.accession && <><dt>Accession</dt><dd>{p.accession}</dd></>}</dl>
+          <div class="inline-links">
+            {p.repository && <Ext href={p.repository}>Repository<span class="sr"> for {p.title}</span></Ext>}
+            {p.documentation && <Ext href={p.documentation}>Documentation<span class="sr"> for {p.title}</span></Ext>}
+            {p.paper && <Ext href={p.paper}>Paper<span class="sr"> for {p.title}</span></Ext>}
+          </div>
+          {p.note && <p class="small" style="margin-top:.9rem">{p.note}</p>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

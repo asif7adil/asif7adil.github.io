@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Lineage from '../components/figures/Lineage.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import PubItem from '../components/PubItem.astro';
+import NewsList from '../components/NewsList.astro';
+import photo from '../../content/profile/photo.jpg';
+import { news, profile as p, publications } from '../lib/content';
+const themes = (await getCollection('research')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+const { Content: Bio } = await render((await getEntry('prose', 'profile/bio'))!);
+const STAGE = { completed: 'Completed and published', ongoing: 'Published and ongoing', proposed: 'Proposed direction' };
+---
+<Base>
+  <div class="wrap hero">
+    <div>
+      <h1>{p.name}, {p.degree}</h1>
+      <p class="post"><b>{p.role}</b><br />{p.department}<br />{p.institution}</p>
+      <p class="mission">{p.mission}</p>
+      <div class="actions"><a class="btn" href="/files/Asif-Adil-CV.pdf" download>Download CV</a><a class="btn quiet" href="/research/">See the research</a></div>
+      <div class="hero-links"><ProfileLinks /></div>
+    </div>
+    <Image class="portrait" src={photo} alt={`Portrait of ${p.name}`} widths={[280, 420, 560]} sizes="(max-width: 40rem) 11rem, 17.5rem" loading="eager" fetchpriority="high" />
+  </div>
+  <figure class="wrap hero-fig">
+    <div class="wide"><Lineage /></div><div class="tall"><Lineage vertical /></div>
+    <figcaption>How one population of stem cells gives rise to every lineage of the blood. Each dot stands for a cell. Conceptual illustration, not data.</figcaption>
+  </figure>
+  <section class="wrap section split" aria-labelledby="about">
+    <header><h2 id="about">About</h2><p>{p.identity.map((x) => <>{x}<br /></>)}</p></header>
+    <div><Bio /></div>
+  </section>
+  <section class="wrap section split" aria-labelledby="res">
+    <header><h2 id="res">Research</h2><p>Three themes that lead toward a fourth: a model of the blood system for a single patient.</p></header>
+    <div>
+      <ol class="themes" role="list">{themes.map(({ data: t }) => (
+        <li><span class="num" aria-hidden="true">{t.number}</span><div><h3><a href={`/research/#${t.key}`}>{t.title}</a></h3><p>{t.short}</p><p class={`stage ${t.stage}`}>{STAGE[t.stage]}</p></div></li>
+      ))}</ol>
+    </div>
+  </section>
+  <section class="wrap section split" aria-labelledby="pub">
+    <header><h2 id="pub">Selected publications</h2><p>† shared first authorship<br />* corresponding author</p></header>
+    <div><div class="pubs">{publications.filter((x) => x.featured).slice(0, 5).map((x) => <PubItem pub={x} />)}</div><p class="more"><a href="/publications/">All publications</a></p></div>
+  </section>
+  <section class="wrap section split" aria-labelledby="new">
+    <header><h2 id="new">News</h2></header>
+    <div><NewsList items={news.slice(0, 4)} /><p class="more"><a href="/news/">All news</a></p></div>
+  </section>
+</Base>

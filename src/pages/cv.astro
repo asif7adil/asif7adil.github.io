@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import Authors from '../components/Authors.astro';
+import { citation, cv, formatDate, profile as p, publications, teaching, type PubType } from '../lib/content';
+const projects = (await getCollection('projects')).filter((x) => x.data.status === 'published').sort((a, b) => a.data.order - b.data.order).map((x) => x.data);
+const peer: [string, PubType[]][] = [['Journal articles', ['journal']], ['Review articles', ['review']], ['Conference proceedings', ['conference']]];
+const other: [string, PubType[]][] = [['Book chapters', ['chapter']], ['Meeting abstracts', ['abstract']]];
+const of = (t: PubType[]) => publications.filter((x) => t.includes(x.type) && !x.published_as);
+const preprints = of(['preprint']);
+const taught = [...teaching.appointments, ...teaching.courses, ...teaching.guest_lectures, ...teaching.workshops];
+const mentoring = [...cv.mentoring, ...teaching.mentoring];
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const early = [['Education', cv.education], ['Academic and research appointments', cv.appointments], ['Research experience and contributions', cv.research], ['Grants, fellowships and research funding', cv.funding]] as const;
+const late = [['Honors and awards', cv.honors], ['Invited talks and seminars', cv.invited_talks], ['Conference presentations', cv.presentations], ['Teaching experience', taught], ['Research mentoring', mentoring], ['Academic and professional service', cv.service], ['Outreach and broader impacts', cv.outreach], ['Professional memberships', cv.memberships], ['Computational and technical expertise', cv.expertise]] as const;
+---
+<Base title="Curriculum vitae" heading="" description={`Academic CV of ${p.name}, ${p.degree}: education, appointments, publications, software, honors and service.`}>
+  <div class="wrap page-head"><div class="cv">
+    <h1 class="screen-only">Curriculum vitae</h1>
+    <div class="cv-tools"><a class="btn" href="/files/Asif-Adil-CV.pdf" download>Download PDF</a><button class="btn quiet" type="button" onclick="print()">Print</button><span class="small">Last updated {formatDate(cv.last_updated)}</span></div>
+    <div class="cv-id print-only" aria-hidden="true"><p style="font:500 23pt/1.1 var(--serif);color:var(--ink)">{p.name}, {p.degree}</p><p>{p.role}, {p.department}, {p.institution}</p><p>{p.email} &nbsp;|&nbsp; {bare(Astro.site!.href)} &nbsp;|&nbsp; ORCID {bare(p.links.orcid).split('/').pop()} &nbsp;|&nbsp; {bare(p.links.github)}</p><p>Updated {formatDate(cv.last_updated)}</p></div>
+
+    {early.map(([n, items]) => items.length > 0 && <section class="cv-section"><h2>{n}</h2>{items.map((x) => <Entry item={x} />)}</section>)}
+
+    {[['Peer-reviewed publications', peer], ['Book chapters and meeting abstracts', other]].map(([n, groups]) => (
+      <section class="cv-section"><h2>{n as string}</h2>
+        {n === 'Peer-reviewed publications' && <p class="small">† shared first authorship. * corresponding author.</p>}
+        {(groups as typeof peer).map(([g, t]) => of(t).length > 0 && <><h3 class="sub">{g}</h3><ol class="cites">{of(t).map((x) => <li><Authors pub={x} />. {x.title}. <em>{x.venue}</em>{citation(x) && `, ${citation(x)}`} ({x.year}).{x.note && ` ${x.note}.`} {x.doi && <a href={`https://doi.org/${x.doi}`}>doi:{x.doi}</a>}</li>)}</ol></>)}
+      </section>
+    ))}
+    {preprints.length > 0 && <section class="cv-section"><h2>Preprints</h2><ol class="cites">{preprints.map((x) => <li><Authors pub={x} />. {x.title}. <em>{x.venue}</em> ({x.year}). <a href={`https://doi.org/${x.doi}`}>doi:{x.doi}</a></li>)}</ol></section>}
+    {projects.length > 0 && <section class="cv-section"><h2>Software, datasets and research resources</h2>{projects.map((x) => <div class="entry"><h3>{x.title}</h3><span class="dates">{x.year}</span><p class="body">{x.tagline} {x.contribution} {x.repository && <a href={x.repository}>{bare(x.repository)}</a>}</p></div>)}</section>}
+
+    {late.map(([n, items]) => items.length > 0 && <section class={`cv-section${n.startsWith('Computational') ? ' compact' : ''}`}><h2>{n}</h2>{items.map((x) => <Entry item={x} />)}</section>)}
+  </div></div>
+</Base>

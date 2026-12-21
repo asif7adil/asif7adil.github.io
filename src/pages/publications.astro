@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import Ext from '../components/Ext.astro';
+import { TYPES, profile, publications, type PubType } from '../lib/content';
+const themes = (await getCollection('research')).sort((a, b) => a.data.number.localeCompare(b.data.number)).filter((t) => publications.some((p) => p.themes.includes(t.data.key as any)));
+const years = [...new Set(publications.map((p) => p.year))];
+const groups = (Object.keys(TYPES) as PubType[]).map((k) => ({ k, items: publications.filter((p) => p.type === k) })).filter((g) => g.items.length);
+---
+<Base title="Publications" description="Journal articles, reviews, proceedings, abstracts, book chapters and preprints by Asif Adil, searchable by year, type and research theme.">
+  <div class="wrap">
+    <p class="lede">My name is in bold. † marks shared first authorship and * marks corresponding authors.{profile.links.google_scholar && <> The list is also on <Ext href={profile.links.google_scholar}>Google Scholar</Ext>.</>}</p>
+    <form class="filters" role="search" aria-label="Filter publications">
+      <label>Search<input type="search" name="q" autocomplete="off" /></label>
+      <label>Type<select name="type"><option value="">All types</option>{groups.map((g) => <option value={g.k}>{TYPES[g.k]}</option>)}</select></label>
+      <label>Year<select name="year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select></label>
+      <label>Research theme<select name="theme"><option value="">All themes</option>{themes.map((t) => <option value={t.data.key}>{t.data.title}</option>)}</select></label>
+      <button class="btn quiet" type="reset">Clear</button>
+    </form>
+    <p class="count" role="status">{publications.length} entries</p>
+    {groups.map((g) => <section class="pub-group" aria-labelledby={`t-${g.k}`}><h2 id={`t-${g.k}`}>{TYPES[g.k]}</h2><div>{g.items.map((p) => <PubItem pub={p} full />)}</div></section>)}
+    <p class="none" hidden>No publications match these filters. Try a broader search or clear the filters.</p>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const pubs = [...document.querySelectorAll<HTMLElement>('.pub')];
+  const count = document.querySelector<HTMLElement>('.count')!;
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const KEYS = ['q', 'type', 'year', 'theme'];
+  const field = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+  function apply(save = true) {
+    const v = Object.fromEntries(KEYS.map((k) => [k, field(k).value.trim()]));
+    const words = v.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const p of pubs) {
+      const d = p.dataset;
+      const ok = (!v.type || d.type === v.type) && (!v.year || d.year === v.year) && (!v.theme || d.themes!.split(' ').includes(v.theme)) && words.every((w) => d.search!.includes(w));
+      p.hidden = !ok; n += +ok;
+    }
+    document.querySelectorAll<HTMLElement>('.pub-group').forEach((g) => (g.hidden = !g.querySelector('.pub:not([hidden])')));
+    count.textContent = n === pubs.length ? `${n} entries` : `Showing ${n} of ${pubs.length} entries`;
+    none.hidden = n > 0;
+    if (save) { const s = new URLSearchParams(KEYS.filter((k) => v[k]).map((k) => [k, v[k]])).toString(); history.replaceState(null, '', s ? `?${s}` : location.pathname); }
+  }
+  const params = new URLSearchParams(location.search);
+  KEYS.forEach((k) => { if (params.get(k)) field(k).value = params.get(k)!; });
+  if (location.search) apply(false);
+  form.addEventListener('input', () => apply());
+  form.addEventListener('reset', () => setTimeout(apply));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-bib]');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.bib!); b.textContent = 'Copied'; }
+    catch { let pre = b.parentElement!.nextElementSibling as HTMLElement; if (!pre?.matches('pre')) { pre = document.createElement('pre'); pre.textContent = b.dataset.bib!; pre.tabIndex = 0; pre.style.overflowX = 'auto'; b.parentElement!.after(pre); } b.textContent = 'BibTeX shown below'; }
+    setTimeout(() => (b.textContent = 'Copy BibTeX'), 2500);
+  });
+</script>

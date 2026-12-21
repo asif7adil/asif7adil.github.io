@@ -1,0 +1,5 @@
+# Copy into content/news/news.yaml. *Asterisks* make italics.
+- date: "2027-01-15"               # YYYY-MM-DD, YYYY-MM or YYYY, in quotes
+  type: talk                       # publication | presentation | milestone | talk | award | software | position
+  text: Invited seminar at *Institution Name*.
+  link: https://example.org        # optional

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Ext from '../components/Ext.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { profile as p } from '../lib/content';
+---
+<Base title="Contact" description={`Contact ${p.name} at ${p.institution}.`} intro="Email is the best way to reach me.">
+  <div class="wrap"><p class="big-mail" style="margin-top:1.5rem"><a href={`mailto:${p.email}`}>{p.email}</a></p></div>
+  <section class="wrap section split" aria-labelledby="aff"><header><h2 id="aff">Affiliation</h2></header><p>{p.role}<br />{p.department}<br />{p.institution_url ? <Ext href={p.institution_url}>{p.institution}</Ext> : p.institution}<br />{p.location}</p></section>
+  <section class="wrap section split" aria-labelledby="col"><header><h2 id="col">Collaboration</h2></header><div><p>{p.collaboration.intro}</p><ul>{p.collaboration.interests.map((i) => <li>{i}</li>)}</ul></div></section>
+  <section class="wrap section split" aria-labelledby="prof"><header><h2 id="prof">Academic profiles</h2></header><ProfileLinks /></section>
+</Base>

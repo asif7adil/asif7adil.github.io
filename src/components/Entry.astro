@@ -1,0 +1,5 @@
+---
+interface Props { item: { title: string; place: string; dates: string; text: string; description: string } }
+const { item: i } = Astro.props;
+---
+<div class="entry"><h3>{i.title}</h3>{i.dates && <span class="dates">{i.dates}</span>}{i.place && <p>{i.place}</p>}{(i.text || i.description) && <p class="body">{i.text || i.description}</p>}</div>

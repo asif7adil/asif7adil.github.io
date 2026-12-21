@@ -1,0 +1,7 @@
+---
+import Ext from './Ext.astro';
+import { profile } from '../lib/content';
+const L = profile.links;
+const links = ([['Google Scholar', L.google_scholar], ['ORCID', L.orcid], ['GitHub', L.github], ['LinkedIn', L.linkedin], ['ResearchGate', L.researchgate], ['Institutional profile', L.institutional_profile]] as const).filter(([, u]) => u);
+---
+<ul class="profile-links" role="list">{links.map(([n, u]) => <li><Ext href={u} rel="me">{n}</Ext></li>)}</ul>

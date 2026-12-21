@@ -1,0 +1,80 @@
+---
+// One conceptual figure per research theme, sharing the "one dot, one cell" vocabulary.
+import { rng, gauss, bezier, dots, line, type P } from '../../lib/dots';
+interface Props { name: 'mobilization' | 'spatial' | 'learning' | 'twin'; caption: string }
+const { name, caption } = Astro.props;
+const r = rng(29);
+const W = 560, H = 360;
+let paths: { d: string; cls: string; w?: number }[] = [];
+let labels: { x: number; y: number; t: string; a?: string }[] = [];
+
+if (name === 'mobilization') {
+  const marrow: P[] = [], leaving: P[] = [], red: P[] = [], carried: P[] = [], stroma: P[] = [];
+  while (marrow.length < 230) {
+    const x = 30 + r() * 250, y = 40 + r() * 270;
+    if (((x - 150) / 125) ** 2 + ((y - 175) / 135) ** 2 < 1) (r() < 0.72 ? marrow : stroma).push([x, y]);
+  }
+  for (const y0 of [110, 175, 240]) for (let i = 0; i < 17; i++) {
+    const p = bezier([255, y0], [320, y0 - 20], [370, y0 + 30], [440, y0 + 15], i / 16 + (r() - 0.5) * 0.05);
+    leaving.push([p[0] + gauss(r) * 5, p[1] + gauss(r) * 6]);
+  }
+  for (let i = 0; i < 130; i++) (r() < 0.8 ? red : carried).push([446 + r() * 66, 22 + r() * 300]);
+  paths = [
+    { d: dots(stroma), cls: 'dot c-mk', w: 7 }, { d: dots(marrow), cls: 'dot c-stem', w: 7 },
+    { d: dots(leaving), cls: 'dot c-mye', w: 7 }, { d: dots(red), cls: 'dot c-ery', w: 7 }, { d: dots(carried), cls: 'dot c-mye', w: 7 },
+    { d: 'M434 10V96M434 128V160M434 196V226M434 262V326M524 10V326', cls: 'rule', w: 2 },
+  ];
+  labels = [{ x: 150, y: 346, t: 'Marrow niche', a: 'middle' }, { x: 479, y: 350, t: 'Circulation', a: 'middle' }];
+}
+if (name === 'spatial') {
+  const g: P[][] = [[], [], [], []];
+  const seeds: [number, number, number][] = [[150, 90, 0], [250, 210, 1], [400, 110, 2], [120, 280, 3], [430, 270, 0], [330, 40, 3]];
+  for (let row = 0; row < 18; row++) for (let col = 0; col < 27; col++) {
+    const x = 26 + col * 19.4 + (row % 2) * 9.7, y = 20 + row * 17;
+    const ang = Math.atan2(y - 165, x - 280), rad = Math.hypot((x - 280) / 262, (y - 165) / 158);
+    if (rad > 0.93 + 0.07 * Math.sin(3 * ang + 1) + 0.04 * Math.cos(7 * ang)) continue;
+    const best = seeds.map(([a, b, k]) => [Math.hypot(x - a, (y - b) * 1.2) + gauss(r) * 13, k]).sort((p, q) => p[0] - q[0])[0][1];
+    g[best].push([x, y]);
+  }
+  paths = g.map((p, i) => ({ d: dots(p), cls: `dot ${['c-stem', 'c-mye', 'c-ery', 'c-mk'][i]}`, w: 12.5 }));
+  labels = [{ x: 280, y: 350, t: 'Tissue section, one dot per spot', a: 'middle' }];
+}
+if (name === 'learning') {
+  const ys = [80, 165, 250], cls = ['c-ery', 'c-stem', 'c-mye'];
+  ys.forEach((y, j) => {
+    const pts: P[] = Array.from({ length: 9 }, (_, i) => [30 + i * 22, y + (i < 4 ? 0 : -1) * (i - 3) * (j === 0 ? 2 : 7) + gauss(r) * 6]);
+    paths.push({ d: line(pts), cls: `ln ${cls[j]}`, w: 1.5 }, { d: dots(pts), cls: `dot ${cls[j]}`, w: 7 });
+    pts.forEach((p, i) => {
+      const w = [0.5, 0.5, 0.8, 1.2, 0.7, 1.6, 3, 1.4, 2.2][(i + j * 4) % 9];
+      paths.push({ d: `M${p[0]} ${p[1]}C270 ${p[1]} 270 165 340 165`, cls: 'ln att', w });
+    });
+  });
+  paths.push({ d: 'M107 36V290', cls: 'rule dash', w: 1.5 }, { d: dots([[344, 165]]), cls: 'dot c-stem', w: 26 },
+    { d: 'M362 165C390 165 390 100 410 100M362 165C390 165 390 230 410 230', cls: 'rule', w: 1.5 });
+  const cloud = (cy: number, n: number) => Array.from({ length: n }, () => [465 + gauss(r) * 19, cy + gauss(r) * 17] as P);
+  paths.push({ d: dots(cloud(100, 60)), cls: 'dot c-mye', w: 6.5 }, { d: dots(cloud(230, 22)), cls: 'dot c-ery', w: 6.5 });
+  labels = [{ x: 118, y: 325, t: 'Blood counts', a: 'middle' }, { x: 344, y: 325, t: 'Attention', a: 'middle' }, { x: 465, y: 325, t: 'Outcome', a: 'middle' }, { x: 107, y: 26, t: 'Treatment', a: 'middle' }];
+}
+if (name === 'twin') {
+  const f = (t: number) => 90 + 170 * Math.exp(-(((t - 0.3) / 0.16) ** 2));
+  const obs: P[] = Array.from({ length: 24 }, (_, i) => { const t = (i / 23) * 0.5; return [30 + t * 500, f(t) + gauss(r) * 5]; });
+  const start = obs[obs.length - 1];
+  for (let k = 0; k < 15; k++) {
+    const target = 70 + k * 15, wob = gauss(r) * 14;
+    const pts: P[] = Array.from({ length: 22 }, (_, i) => {
+      const t = i / 21, e = 1 - Math.exp(-3 * t);
+      return [start[0] + t * 250, start[1] + (target - start[1]) * e * (0.35 + 0.65 * t) + Math.sin(t * 5 + k) * wob * t * 0.5];
+    });
+    paths.push({ d: line(pts), cls: k === 3 ? 'ln c-mye' : 'ln sim', w: k === 3 ? 3 : 1.3 });
+  }
+  paths.push({ d: `M${start[0]} 36V310`, cls: 'rule dash', w: 1.5 }, { d: line(obs), cls: 'ln c-stem', w: 1.5 }, { d: dots(obs), cls: 'dot c-stem', w: 8 });
+  labels = [{ x: 150, y: 340, t: 'Observed', a: 'middle' }, { x: start[0], y: 26, t: 'Today', a: 'middle' }, { x: 410, y: 340, t: 'Simulated', a: 'middle' }];
+}
+---
+<figure class="theme-fig">
+  <svg viewBox={`0 0 ${W} ${H}`} class="fig" role="img" aria-label={`Conceptual illustration. ${caption}`}>
+    {paths.map((p) => <path d={p.d} class={p.cls} stroke-width={p.w} />)}
+    {labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.a}>{l.t}</text>)}
+  </svg>
+  <figcaption>{caption} <span>Conceptual illustration, not data.</span></figcaption>
+</figure>

@@ -1,0 +1,25 @@
+# Copy everything below into content/publications/publications.yaml.
+# Delete optional lines you do not need. Keep the two-space indentation.
+- id: lastname2027keyword          # any unique short name, no spaces
+  type: journal                    # journal | conference | review | abstract | preprint | chapter
+  title: "Title of the paper"      # keep the quotes if the title contains a colon
+  authors: [Asif Adil, Second Author, Third Author]
+  equal: [Asif Adil, Second Author]     # optional: shared first authors
+  corresponding: [Third Author]         # optional
+  venue: Journal Name
+  year: 2027
+  month: 1
+  volume: "1"                      # optional
+  issue: "1"                       # optional
+  pages: 1–10                      # optional
+  doi: 10.0000/example             # the DOI only, without https://doi.org/
+  pmid: "00000000"                 # optional: PubMed number
+  code: https://github.com/...     # optional
+  data: https://...                # optional
+  preprint: https://doi.org/...    # optional
+  themes: [stem-cells]             # stem-cells | single-cell-spatial | transplant-outcomes | digital-twins
+  featured: false                  # true shows it on the home page
+  summary: >-
+    Optional short summary in your own words.
+  abstract: >-
+    Optional full abstract.

@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ext from '../components/Ext.astro';
+import ThemeFigure from '../components/figures/ThemeFigure.astro';
+import { publications } from '../lib/content';
+const themes = await Promise.all((await getCollection('research')).sort((a, b) => a.data.number.localeCompare(b.data.number)).map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+const STAGE = { completed: 'Completed and published', ongoing: 'Published and ongoing', proposed: 'Proposed direction' };
+const groups = [['completed', 'Completed'], ['ongoing', 'Ongoing'], ['proposed', 'Proposed']] as const;
+---
+<Base title="Research" description="Research by Asif Adil in computational hematology, single-cell and spatial genomics, machine learning for transplantation outcomes, and hematopoietic digital twins."
+  intro="Blood is a system in motion: billions of new cells each day, all descended from a small pool of stem cells. I use computation to learn how that system works, how it fails, and how it recovers after transplantation.">
+  {themes.map((t) => (
+    <section class="theme" id={t.key} aria-labelledby={`h-${t.key}`}><div class="wrap">
+      <div class="theme-top">
+        <div><span class="num" aria-hidden="true">{t.number}</span><h2 id={`h-${t.key}`}>{t.title}</h2><p class={`stage ${t.stage}`}>{STAGE[t.stage]}</p><t.Content /></div>
+        <ThemeFigure name={t.figure} caption={t.figure_caption} />
+      </div>
+      <div class="theme-body">
+        <div><h3>Research questions</h3><ul>{t.questions.map((q) => <li>{q}</li>)}</ul></div>
+        <div><h3>Computational approaches</h3><ul>{t.approaches.map((q) => <li>{q}</li>)}</ul></div>
+        <div class="status-list"><h3>Where the work stands</h3>{groups.map(([k, n]) => t[k].length > 0 && <><h4 class={`stage ${k}`}>{n}</h4><ul>{t[k].map((q) => <li>{q}</li>)}</ul></>)}</div>
+        <div><h3>Potential clinical significance</h3><p>{t.significance}</p>
+          {(() => { const list = publications.filter((p) => p.themes.includes(t.key as any) && !p.published_as); return list.length > 0 && <><h3>Associated publications</h3><ul class="linked">{list.map((p) => <li><a href={`/publications/#${p.id}`}>{p.title}</a> <span>({p.venue}, {p.year}{p.type === 'abstract' ? ', abstract' : p.type === 'chapter' ? ', chapter' : ''})</span></li>)}</ul></>; })()}
+        </div>
+      </div>
+    </div></section>
+  ))}
+</Base>

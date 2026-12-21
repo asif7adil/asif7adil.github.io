@@ -1,0 +1,13 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import { teaching as t } from '../lib/content';
+const { Content } = await render((await getEntry('prose', 'teaching/philosophy'))!);
+const sections = [['Teaching appointments', t.appointments], ['Courses taught', t.courses], ['Guest lectures', t.guest_lectures], ['Workshops and tutorials', t.workshops], ['Research mentoring', t.mentoring], ['Educational resources', t.resources]] as const;
+---
+<Base title={t.mentoring.length ? 'Teaching and mentoring' : 'Teaching'} description="Teaching philosophy, experience and proposed courses in computational biology and biomedical machine learning by Asif Adil.">
+  <section class="wrap section split" style="padding-top:2.75rem" aria-labelledby="phil"><header><h2 id="phil">Teaching philosophy</h2></header><div><Content /></div></section>
+  {sections.map(([n, items], i) => items.length > 0 && <section class="wrap section split" aria-labelledby={`s${i}`}><header><h2 id={`s${i}`}>{n}</h2></header><div>{items.map((x) => <Entry item={x} />)}</div></section>)}
+  {t.proposed_courses.length > 0 && <section class="wrap section split" aria-labelledby="prop"><header><h2 id="prop">Proposed courses</h2><p>Courses I am prepared to develop. I have not taught these yet.</p></header><div>{t.proposed_courses.map((c) => <Entry item={{ title: c.title, dates: c.level, place: '', text: c.description, description: '' }} />)}</div></section>}
+</Base>

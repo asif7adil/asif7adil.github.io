@@ -1,0 +1,25 @@
+# Sections with no entries are hidden from the website automatically.
+# To add one, copy the matching block from content/_templates/teaching.yaml
+
+appointments:            # formal teaching posts
+  - title: Assistant Professor (contract)
+    place: Directorate of Information Technology and Support Systems, University of Kashmir
+    dates: Apr 2023 – Oct 2023
+
+courses: []              # courses you have actually taught
+guest_lectures: []
+workshops: []
+mentoring: []            # research mentoring and student supervision
+resources: []            # tutorials, notebooks, slides
+
+# Shown under the clearly labeled heading "Proposed courses".
+proposed_courses:
+  - title: Computational methods for single-cell and spatial genomics
+    level: Graduate
+    description: From count matrices to biological claims. Quality control, normalization, clustering, integration and spatial analysis, with reproducible notebooks.
+  - title: Machine learning for clinical and biomedical data
+    level: Graduate or advanced undergraduate
+    description: Prediction with small, imbalanced and longitudinal cohorts. Validation, calibration, interpretability and the ethics of deployment.
+  - title: Scalable computing for the life sciences
+    level: Advanced undergraduate
+    description: Distributed data processing, workflow design and high-performance computing, taught through genomics problems.

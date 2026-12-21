@@ -1,0 +1,15 @@
+---
+import Ext from './Ext.astro';
+import { formatDate, inline, news } from '../lib/content';
+interface Props { items: typeof news }
+const { items } = Astro.props;
+---
+<ol class="news" role="list">
+  {items.map((n) => (
+    <li>
+      <time datetime={n.date}>{formatDate(n.date)}</time>
+      <div><p set:html={inline(n.text)} />
+      <p class="news-meta"><span>{n.label}</span>{n.link && <Ext href={n.link}>{n.type === 'publication' ? 'Read the paper' : 'Details'}<span class="sr">: {n.text.replaceAll('*', '')}</span></Ext>}</p></div>
+    </li>
+  ))}
+</ol>

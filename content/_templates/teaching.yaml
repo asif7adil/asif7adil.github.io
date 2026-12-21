@@ -1,0 +1,12 @@
+# Copy a block into the matching section of content/teaching/teaching.yaml,
+# and delete the [] after the section name.
+courses:
+  - title: Course name
+    place: Department, University
+    dates: Fall 2027
+    description: Optional. Level, enrollment, your role.
+mentoring:
+  - title: Trainee name (with their permission)
+    place: Program, Institution
+    dates: 2027 – present
+    description: Optional. Project topic or outcome.

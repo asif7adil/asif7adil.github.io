@@ -1,0 +1,235 @@
+# ─────────────────────────────────────────────────────────────
+#  ALL PUBLICATIONS. The Publications page, the CV page, the CV
+#  PDF, the home page and research pages all read this file.
+#
+#  type:    journal | conference | review | abstract | preprint | chapter
+#  themes:  stem-cells | single-cell-spatial | transplant-outcomes | digital-twins
+#  equal:         authors who share first authorship (shown with †)
+#  corresponding: corresponding authors (shown with *)
+#  Names in equal/corresponding must match the author list exactly.
+#  Copy a blank entry from content/_templates/publication.yaml
+# ─────────────────────────────────────────────────────────────
+
+- id: adil2026survival
+  type: journal
+  title: Machine learning models using longitudinal laboratory data predict survival in allogeneic stem cell recipients
+  authors: [Asif Adil, Aryan H. Patel, Damon P. Ho, Obaid Ur Rehman, Catharine Root, Stephanie N. Hurwitz]
+  equal: [Asif Adil, Aryan H. Patel, Damon P. Ho]
+  corresponding: [Stephanie N. Hurwitz]
+  venue: Cell Transplantation
+  year: 2026
+  month: 9
+  volume: "35"
+  pages: "09636897261493864"
+  doi: 10.1177/09636897261493864
+  pmid: "42803002"
+  pmcid: PMC13735446
+  code: https://github.com/asif7adil/allosurvival
+  themes: [transplant-outcomes]
+  featured: true
+  summary: >-
+    A retrospective study of 500 allogeneic transplant recipients treated at one center.
+    Models that included laboratory values collected after transplantation predicted overall
+    survival better than existing risk tools, and platelet recovery by day 30 was
+    independently associated with survival.
+
+- id: adil2026mobilization
+  type: journal
+  note: Letter
+  title: Advanced deep learning enables prediction of allogeneic stem cell mobilization success
+  authors: [Asif Adil, Jingyu Xiang, Nicola Piccirillo, Hillary G. Harris, Simona Sica, John F. DiPersio, Stephanie N. Hurwitz]
+  corresponding: [Stephanie N. Hurwitz]
+  venue: Bone Marrow Transplantation
+  year: 2026
+  month: 3
+  volume: "61"
+  issue: "5"
+  pages: 601–604
+  doi: 10.1038/s41409-026-02811-6
+  pmid: "41845112"
+  pmcid: PMC13152803
+  code: https://github.com/asif7adil/deepmop
+  preprint: https://doi.org/10.1101/2025.09.17.676674
+  themes: [transplant-outcomes, stem-cells]
+  featured: true
+  summary: >-
+    Two complementary models predict whether a healthy donor will mobilize enough stem cells,
+    using blood counts taken before or after G-CSF. They were developed in 1,160 donors from
+    several institutions and validated in more than 19,000 donors from the CIBMTR registry.
+
+- id: siddique2025prolactinoma
+  type: review
+  title: "Machine learning in prolactinoma detection: a systematic review and meta analysis of diagnostic innovations"
+  authors: [Kashif Raza Siddique, Nivith P. Murali, Urwa Khalid, Naveed Jeelani Khan, Asif Adil, Kamil Reza Khondakar]
+  corresponding: [Naveed Jeelani Khan]
+  venue: Discover Applied Sciences
+  year: 2025
+  month: 10
+  volume: "7"
+  issue: "10"
+  pages: "1120"
+  doi: 10.1007/s42452-025-06937-y
+  themes: []
+  summary: >-
+    A systematic review of 25 studies that apply machine learning to MRI and hormonal data for
+    detecting prolactinoma. It compares model performance with conventional reading and
+    identifies gaps in data diversity and validation.
+
+- id: adil2025scsparkl
+  type: journal
+  title: Enabling scalable single-cell transcriptomic analysis through distributed computing with Apache Spark
+  authors: [Asif Adil, Namrata Bhattacharya, Aadam, Naveed Jeelani Khan, Mohammed Asger]
+  corresponding: [Asif Adil, Naveed Jeelani Khan, Mohammed Asger]
+  venue: Scientific Reports
+  year: 2025
+  month: 7
+  volume: "15"
+  pages: "27713"
+  doi: 10.1038/s41598-025-12897-5
+  pmid: "40731055"
+  pmcid: PMC12307815
+  code: https://github.com/asif7adil/scSPARKL
+  preprint: https://doi.org/10.1101/2023.04.07.536003
+  themes: [single-cell-spatial]
+  featured: true
+  summary: >-
+    Introduces scSPARKL, a framework that runs single-cell RNA-seq analysis in parallel on
+    Apache Spark. It covers reshaping, preprocessing, filtering, normalization, dimensionality
+    reduction and clustering, and is tested on experimental datasets.
+
+- id: khaliq2024spatial
+  type: journal
+  title: Spatial transcriptomic analysis of primary and metastatic pancreatic cancers highlights tumor microenvironmental heterogeneity
+  authors: [Ateeq M. Khaliq, Meenakshi Rajamohan, Omer Saeed, Kimia Mansouri, Asif Adil, Chi Zhang, Anita Turk, Julienne L. Carstens, Michael House, Sikander Hayat, Ganji P. Nagaraju, Sam G. Pappas, Y. Alan Wang, Nicholas J. Zyromski, Mateusz Opyrchal, Kelvin P. Lee, Heather O'Hagan, Bassel El Rayes, Ashiq Masood]
+  venue: Nature Genetics
+  year: 2024
+  month: 9
+  volume: "56"
+  issue: "11"
+  pages: 2455–2465
+  doi: 10.1038/s41588-024-01914-4
+  pmid: "39294496"
+  themes: [single-cell-spatial]
+  featured: true
+  summary: >-
+    Spatial transcriptomics of matched primary and metastatic pancreatic tumors. The study
+    describes fibrotic, metabolic and immunosuppressive ecotypes that recur across anatomical
+    sites but differ in abundance between primary and metastatic disease.
+
+- id: adil2021single
+  type: review
+  title: "Single-cell transcriptomics: current methods and challenges in data acquisition and analysis"
+  authors: [Asif Adil, Vijay Kumar, Arif Tasleem Jan, Mohammed Asger]
+  equal: [Asif Adil, Vijay Kumar]
+  corresponding: [Arif Tasleem Jan, Mohammed Asger]
+  venue: Frontiers in Neuroscience
+  year: 2021
+  month: 4
+  volume: "15"
+  pages: "591122"
+  doi: 10.3389/fnins.2021.591122
+  pmid: "33967674"
+  pmcid: PMC8100238
+  themes: [single-cell-spatial]
+  summary: >-
+    A review of single-cell sequencing methods, library preparation and data generation, with
+    attention to the computational problems that follow: normalization, differential expression,
+    dimensionality reduction and data volume.
+
+- id: adil2015multidiseases
+  type: conference
+  title: Analysis of multi-diseases using big data for improvement in healthcare
+  authors: [Asif Adil, Hushmat Amin Kar, Rajendra Jangir, Shabir Ahmad Sofi]
+  venue: 2015 IEEE UP Section Conference on Electrical, Computer and Electronics (UPCON)
+  year: 2015
+  month: 12
+  pages: 1–6
+  doi: 10.1109/UPCON.2015.7456696
+  themes: []
+
+- id: adil2026donor
+  type: abstract
+  title: Deep learning models enable healthy donor management through prediction of mobilization success
+  authors: [Asif Adil, Stephanie N. Hurwitz]
+  venue: Transplantation and Cellular Therapy
+  year: 2026
+  month: 3
+  volume: "32"
+  issue: 3 Suppl
+  pages: S3
+  doi: 10.1016/j.jtct.2026.02.016
+  themes: [transplant-outcomes]
+
+- id: razmkhah2025ccr2
+  type: abstract
+  title: CCR2 chemokine receptor promotes hematopoietic stem and progenitor cell mobilization
+  authors: [Farnaz Razmkhah, Asif Adil, Stephanie N. Hurwitz]
+  venue: Blood
+  year: 2025
+  month: 11
+  volume: "146"
+  issue: Suppl 1
+  pages: "2315"
+  doi: 10.1182/blood-2025-2315
+  themes: [stem-cells]
+  summary: >-
+    Combines migration assays, single-cell RNA sequencing of mobilized human grafts and mouse
+    experiments. The results identify CCR2 as a regulator of stem and progenitor cell
+    trafficking and support its study as a target for improving mobilization.
+
+- id: khan2025bigdata
+  type: chapter
+  title: Big data in bioinformatics
+  authors: [Naveed Jeelani Khan, Kamil Reza Khondakar, Asif Adil, Aroosa Jeelani]
+  venue: "AI-Driven Breakthroughs in Antimicrobial Resistance"
+  publisher: IGI Global Scientific Publishing
+  year: 2025
+  month: 4
+  pages: 115–130
+  doi: 10.4018/979-8-3693-7550-1.ch005
+  themes: []
+
+- id: wani2024kidney
+  type: chapter
+  title: Decoding kidney health
+  authors: [Suhail Rashid Wani, Syed Naseer Ahmad Shah, Roshni Afshan, Asif Adil]
+  venue: Wellness Management Powered by AI Technologies
+  publisher: Wiley
+  year: 2024
+  month: 12
+  pages: 297–311
+  doi: 10.1002/9781394287024.ch11
+  themes: []
+
+- id: adil2024stemcell
+  type: chapter
+  title: Stem cell therapy in the era of machine learning
+  authors: [Asif Adil, Mohammed Asger, Musharaf Gul, Akib Mohi Ud Din Khanday, Rayees Ahmad Magray]
+  venue: Computational Biology for Stem Cell Research
+  publisher: Elsevier
+  year: 2024
+  pages: 77–84
+  doi: 10.1016/B978-0-443-13222-3.00004-6
+  themes: [stem-cells]
+
+- id: adil2025preprint
+  type: preprint
+  title: Advanced deep learning enables prediction of allogeneic stem cell mobilization success
+  authors: [Asif Adil, Jingyu Xiang, Nicola Piccirillo, Hillary G. Harris, Simona Sica, John F. DiPersio, Stephanie N. Hurwitz]
+  venue: bioRxiv
+  year: 2025
+  month: 9
+  doi: 10.1101/2025.09.17.676674
+  published_as: adil2026mobilization
+  themes: [transplant-outcomes, stem-cells]
+
+- id: adil2023scsparkl
+  type: preprint
+  title: "scSPARKL: Apache Spark based parallel analytical framework for the downstream analysis of scRNA-seq data"
+  authors: [Asif Adil, Namrata Bhattacharya, Mohammed Asger]
+  venue: bioRxiv
+  year: 2023
+  month: 4
+  doi: 10.1101/2023.04.07.536003
+  published_as: adil2025scsparkl
+  themes: [single-cell-spatial]

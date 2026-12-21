@@ -1,0 +1,46 @@
+# Newest first is not required: the site sorts by date.
+# type: publication | presentation | milestone | talk | award | software | position
+# date: "YYYY-MM-DD" or "YYYY-MM" or "YYYY"
+
+- date: "2026-09"
+  type: publication
+  text: Machine learning models using longitudinal laboratory data to predict survival after allogeneic transplantation, published in *Cell Transplantation*.
+  link: https://doi.org/10.1177/09636897261493864
+
+- date: "2026-03-17"
+  type: publication
+  text: Our deep learning approach to predicting stem cell mobilization in healthy donors is out in *Bone Marrow Transplantation*.
+  link: https://doi.org/10.1038/s41409-026-02811-6
+
+- date: "2026-03"
+  type: publication
+  text: Abstract on deep learning for healthy donor management published in *Transplantation and Cellular Therapy*.
+  link: https://doi.org/10.1016/j.jtct.2026.02.016
+
+- date: "2025-11-03"
+  type: publication
+  text: Abstract on CCR2 and hematopoietic stem and progenitor cell mobilization published in *Blood*.
+  link: https://doi.org/10.1182/blood-2025-2315
+
+- date: "2025-10-02"
+  type: publication
+  text: Systematic review of machine learning in prolactinoma detection published in *Discover Applied Sciences*.
+  link: https://doi.org/10.1007/s42452-025-06937-y
+
+- date: "2025-07-29"
+  type: publication
+  text: scSPARKL, our distributed framework for single-cell analysis, published in *Scientific Reports*.
+  link: https://doi.org/10.1038/s41598-025-12897-5
+
+- date: "2025-05"
+  type: award
+  text: Honorable Mention at IU Cancer Research Day for the poster on DeepMop, our mobilization prediction model.
+
+- date: "2024-09-18"
+  type: publication
+  text: Spatial transcriptomic analysis of matched primary and metastatic pancreatic cancers published in *Nature Genetics*.
+  link: https://doi.org/10.1038/s41588-024-01914-4
+
+- date: "2023-10"
+  type: position
+  text: Joined Indiana University School of Medicine as a postdoctoral fellow.

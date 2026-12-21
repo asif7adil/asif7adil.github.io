@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/public-sans/wght.css';
+import '../styles/site.css';
+import serif from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import sans from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+import Ext from '../components/Ext.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { cv, formatDate, profile as p } from '../lib/content';
+
+interface Props { title?: string; description?: string; intro?: string; heading?: string }
+const { title, description = p.description, intro, heading = title } = Astro.props;
+const full = title ? `${title} | ${p.name}, ${p.degree}` : `${p.name}, ${p.degree} | ${p.identity[0]}, ${p.institution}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/images/social-card.png', Astro.site).href;
+const nav = [['Research', '/research/'], ['Publications', '/publications/'], ['Software', '/software/'], ['Teaching', '/teaching/'], ['News', '/news/'], ['CV', '/cv/'], ['Contact', '/contact/']];
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', '@id': `${Astro.site}#person`,
+  name: p.name, honorificSuffix: p.degree, jobTitle: p.role, email: `mailto:${p.email}`, url: Astro.site?.href,
+  image: og, description: p.description, knowsAbout: p.knows_about,
+  affiliation: { '@type': 'CollegeOrUniversity', name: p.institution, department: { '@type': 'Organization', name: p.department, url: p.institution_url || undefined } },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Baba Ghulam Shah Badshah University' },
+  sameAs: Object.values(p.links).filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#faf9f5" />
+  <meta property="og:type" content={title ? 'website' : 'profile'} />
+  <meta property="og:site_name" content={`${p.name}, ${p.degree}`} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${p.name}, ${p.degree}. ${p.identity.join(', ')}.`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+  <script is:inline>
+    (() => { let t; try { t = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.add('js'); })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>{p.name}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <ul role="list">{nav.map(([n, h]) => <li><a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{n}</a></li>)}</ul>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    {heading && <div class="wrap page-head"><h1>{heading}</h1>{intro && <p class="lede">{intro}</p>}</div>}
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p><strong>{p.name}, {p.degree}</strong><br />{p.role}, {p.department}<br />{p.institution_url ? <Ext href={p.institution_url}>{p.institution}</Ext> : p.institution}</p>
+      <div><ProfileLinks /><p class="fine">Updated {formatDate(cv.last_updated)}. Views expressed here are my own.</p></div>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLButtonElement>('.theme-btn')!;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!;
+    const sync = () => { const d = root.dataset.theme === 'dark'; theme.setAttribute('aria-pressed', String(d)); meta.content = d ? '#0d1626' : '#faf9f5'; };
+    sync();
+    theme.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      sync();
+    });
+    const menu = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+    const setMenu = (open: boolean) => { menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? 'Close' : 'Menu'; };
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
+  </script>
+</body>
+</html>

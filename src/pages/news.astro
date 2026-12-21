@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import { news } from '../lib/content';
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+---
+<Base title="News" description="Publications, awards and other academic news from Asif Adil.">
+  {years.map((y) => <section class="wrap section split" style="padding-top:2.75rem" aria-labelledby={`y${y}`}><header><h2 id={`y${y}`}>{y}</h2></header><NewsList items={news.filter((n) => n.date.startsWith(y))} /></section>)}
+</Base>

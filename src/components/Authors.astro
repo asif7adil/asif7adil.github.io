@@ -1,0 +1,9 @@
+---
+import { profile, type Pub } from '../lib/content';
+interface Props { pub: Pub }
+const { pub } = Astro.props;
+---
+<>{pub.authors.map((a, i) => {
+  const mark = (pub.equal.includes(a) ? '†' : '') + (pub.corresponding.includes(a) ? '*' : '');
+  return <>{i ? ', ' : ''}{a === profile.name ? <strong class="me">{a}</strong> : a}{mark && <sup>{mark}</sup>}</>;
+})}</>

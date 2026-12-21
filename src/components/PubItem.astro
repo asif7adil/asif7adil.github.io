@@ -1,0 +1,31 @@
+---
+import Ext from './Ext.astro';
+import Authors from './Authors.astro';
+import { TYPE_LABEL, bibtex, citation, publications, type Pub } from '../lib/content';
+interface Props { pub: Pub; full?: boolean; level?: 'h2' | 'h3' }
+const { pub: p, full = false, level: H = 'h3' } = Astro.props;
+const cite = citation(p);
+const later = p.published_as && publications.find((q) => q.id === p.published_as);
+const main = p.doi ? `https://doi.org/${p.doi}` : '';
+---
+<article class="pub" id={full ? p.id : undefined}
+  data-type={p.type} data-year={p.year} data-themes={p.themes.join(' ')}
+  data-search={full ? `${p.title} ${p.authors.join(' ')} ${p.venue} ${p.year} ${p.summary}`.toLowerCase() : undefined}>
+  <H class="pub-title">{main ? <Ext href={main}>{p.title}</Ext> : p.title}</H>
+  <p class="pub-authors"><Authors pub={p} /></p>
+  <p class="pub-venue"><em>{p.venue}</em>{cite && `, ${cite}`} ({p.year})<span class="pub-type">{p.note || TYPE_LABEL[p.type]}</span></p>
+  {later && <p class="pub-note">Published version: <a href={`#${later.id}`}>{later.venue}, {later.year}</a></p>}
+  {full && (
+    <div class="pub-actions">
+      {main && <Ext href={main}>DOI</Ext>}
+      {p.pmid && <Ext href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}>PubMed</Ext>}
+      {p.pmcid && <Ext href={`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`}>Full text</Ext>}
+      {p.preprint && <Ext href={p.preprint}>Preprint</Ext>}
+      {p.code && <Ext href={p.code}>Code</Ext>}
+      {p.data && <Ext href={p.data}>Data</Ext>}
+      <button type="button" data-bib={bibtex(p)}>Copy BibTeX</button>
+    </div>
+  )}
+  {full && p.summary && <details><summary>Summary</summary><p>{p.summary}</p></details>}
+  {full && p.abstract && <details><summary>Abstract</summary><p>{p.abstract}</p></details>}
+</article>

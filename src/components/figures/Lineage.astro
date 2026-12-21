@@ -1,0 +1,48 @@
+---
+// Hematopoiesis drawn as a cloud of single cells. Conceptual, not data.
+import { rng, gauss, bezier, dots, type P } from '../../lib/dots';
+interface Props { vertical?: boolean }
+const { vertical = false } = Astro.props;
+const r = rng(11);
+const W = vertical ? 380 : 1200, H = vertical ? 470 : 350;
+// Nodes in unit space: u along differentiation, v across lineages.
+const N: Record<string, P> = {
+  hsc: [0.05, 0.5], mpp: [0.27, 0.5], mep: [0.52, 0.24], gmp: [0.54, 0.56], clp: [0.5, 0.82],
+  ery: [0.87, vertical ? 0.1 : 0.13], mk: [0.85, 0.35], mye: [0.87, 0.6], lym: [0.87, vertical ? 0.88 : 0.84],
+};
+const map = ([u, v]: P): P => vertical ? [v * W, 28 + u * (H - 62)] : [u * W, v * H];
+const spread = vertical ? 11 : 13;
+function branch(a: string, b: string, n: number, s0 = 1, s1 = 1): P[] {
+  const [A, B] = [N[a], N[b]], du = B[0] - A[0];
+  return Array.from({ length: n }, () => {
+    const t = r(), p = map(bezier(A, [A[0] + du * 0.5, A[1]], [A[0] + du * 0.5, B[1]], B, t));
+    const s = spread * (s0 + (s1 - s0) * t);
+    return [p[0] + gauss(r) * s, p[1] + gauss(r) * s] as P;
+  });
+}
+const blob = (k: string, n: number, s: number): P[] => {
+  const c = map(N[k]);
+  return Array.from({ length: n }, () => [c[0] + gauss(r) * s, c[1] + gauss(r) * s] as P);
+};
+const k = vertical ? 0.62 : 1;
+const c = (n: number) => Math.round(n * k), s = (n: number) => n * (vertical ? 0.72 : 1);
+const groups = [
+  { cls: 'c-stem', pts: [...blob('hsc', c(95), s(17)), ...branch('hsc', 'mpp', c(90), 1.1, 1)] },
+  { cls: 'c-mid', pts: [...branch('mpp', 'mep', c(110), 1, 0.9), ...branch('mpp', 'gmp', c(110), 1, 0.9), ...branch('mpp', 'clp', c(90), 1, 0.9)] },
+  { cls: 'c-ery', pts: [...branch('mep', 'ery', c(130), 0.9, 1), ...blob('ery', c(110), s(19))] },
+  { cls: 'c-mk', pts: [...branch('mep', 'mk', c(70), 0.8, 0.8), ...blob('mk', c(45), s(14))] },
+  { cls: 'c-mye', pts: [...branch('gmp', 'mye', c(130), 0.9, 1), ...blob('mye', c(120), s(20))] },
+  { cls: 'c-lym', pts: [...branch('clp', 'lym', c(100), 0.9, 1), ...blob('lym', c(90), s(18))] },
+];
+const labels: [string, string, number, number][] = vertical
+  ? [['hsc', 'Stem cells', 44, 4], ['mpp', 'Progenitors', 40, -8], ['ery', 'Erythroid', 0, 52], ['mk', 'Platelet', 0, 60], ['mye', 'Myeloid', 0, 52], ['lym', 'Lymphoid', -8, 52]]
+  : [['hsc', 'Stem cells', 0, 66], ['mpp', 'Progenitors', 0, 58], ['ery', 'Erythroid', 58, 5], ['mk', 'Megakaryocyte', 50, 5], ['mye', 'Myeloid', 60, 5], ['lym', 'Lymphoid', 56, 5]];
+---
+<svg viewBox={`0 0 ${W} ${H}`} class="fig lineage" role="img" aria-label="Conceptual illustration: stem cells at one end branch through progenitors into erythroid, megakaryocyte, myeloid and lymphoid cells, each cell drawn as a dot.">
+  {groups.map((g, i) => <path class={`dot ${g.cls}`} style={`--i:${i}`} d={dots(g.pts)} stroke-width={vertical ? 4.2 : 5.6} />)}
+  {labels.map(([n, t, dx, dy]) => {
+    const [x, y] = map(N[n]);
+    const side = vertical ? (n === 'hsc' || n === 'mpp') : dx > 0;
+    return <text x={x + dx} y={y + dy} text-anchor={side ? 'start' : 'middle'}>{t}</text>;
+  })}
+</svg>

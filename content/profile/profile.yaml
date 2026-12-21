@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────
+#  WHO YOU ARE: every page reads from this one file.
+#  Change a value, commit, and the whole site updates.
+#  Leave a link empty ("") to hide it everywhere.
+# ─────────────────────────────────────────────────────────────
+name: Asif Adil
+degree: PhD
+role: Postdoctoral Fellow
+department: Department of Pathology and Laboratory Medicine
+institution: Indiana University School of Medicine
+location: Indianapolis, Indiana, USA
+institution_url: https://medicine.iu.edu/pathology
+
+# Professional email only. Never put a home address or phone number here.
+email: asif@iu.edu
+
+identity:
+  - Computational hematology
+  - Single-cell and spatial genomics
+  - AI for precision medicine
+
+# The large statement at the top of the home page.
+mission: >-
+  I build computational models of the human blood system, from single stem cells
+  to whole patients, to explain how hematopoiesis is sustained, mobilized and
+  rebuilt, and to make transplantation outcomes predictable.
+
+# One or two sentences for Google results and link previews.
+description: >-
+  Asif Adil is a computational scientist at Indiana University School of Medicine
+  working on hematopoietic stem cells, single-cell and spatial genomics, and
+  machine learning for transplantation outcomes.
+
+links:
+  google_scholar: https://scholar.google.com/citations?user=hjHjPPoAAAAJ
+  orcid: https://orcid.org/0000-0002-5415-6516
+  github: https://github.com/asif7adil
+  linkedin: https://www.linkedin.com/in/asif-adil-phd-790936b2/
+  researchgate: https://www.researchgate.net/profile/Asif-Adil
+  institutional_profile: ""
+
+# Topics for search engines (not displayed on the page).
+knows_about:
+  - Computational hematology
+  - Hematopoietic stem cell transplantation
+  - Single-cell RNA sequencing
+  - Spatial transcriptomics
+  - Machine learning in medicine
+
+collaboration:
+  intro: >-
+    I welcome conversations with experimental, clinical and computational groups.
+    Problems I would especially like to work on together:
+  interests:
+    - Donor mobilization and graft composition, particularly cohorts with paired clinical and single-cell data
+    - Longitudinal laboratory data from transplant recipients, and external validation of survival models
+    - Spatial profiling of bone marrow and tumor microenvironments
+    - Methods for single-cell analysis at a scale that ordinary workflows cannot handle
+    - Mechanistic and patient-specific models of hematopoiesis
+
+# true  = the PDF is rebuilt from content/cv + publications on every deploy.
+# false = the site serves the file you upload at public/files/Asif-Adil-CV.pdf.
+cv_pdf_automatic: true

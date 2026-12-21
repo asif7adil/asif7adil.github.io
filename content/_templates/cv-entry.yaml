@@ -1,0 +1,5 @@
+# Works for funding, honors, invited_talks, presentations, service, outreach
+# and memberships in content/cv/cv.yaml. Delete the [] after the section name.
+  - title: Name of the award, grant or talk
+    place: Organization, role, or location
+    dates: "2027"

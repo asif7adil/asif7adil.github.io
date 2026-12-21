@@ -1,0 +1,89 @@
+# ─────────────────────────────────────────────────────────────
+#  CURRICULUM VITAE. Publications, software and teaching are pulled in
+#  from their own files, so do not repeat them here.
+#  A section left as [] is hidden on the web page and in the PDF.
+#  Do not add referee contacts, a home address, a phone number,
+#  or unpublished grant details: this file is public.
+# ─────────────────────────────────────────────────────────────
+last_updated: "2026-12-21"
+
+education:
+  - title: PhD, Information Technology
+    place: Department of Computer Sciences, Baba Ghulam Shah Badshah University, India
+    dates: 2017 – 2023
+    text: "Thesis: Parallel computational framework for the downstream analysis of single-cell RNA-seq data. Advisors: Mohammad Asger and Debarka Sengupta."
+  - title: MSc, Information Technology
+    place: Hemvati Nandan Bahuguna Garhwal University, India
+    dates: 2013 – 2015
+  - title: Bachelor of Science
+    place: Abdul Ahad Azad Memorial College, University of Kashmir, India
+    dates: 2009 – 2013
+
+appointments:
+  - title: Postdoctoral Fellow
+    place: Department of Pathology and Laboratory Medicine, Indiana University School of Medicine
+    dates: Oct 2023 – present
+  - title: Assistant Professor (contract)
+    place: Directorate of Information Technology and Support Systems, University of Kashmir, India
+    dates: Apr 2023 – Oct 2023
+
+research:
+  - title: Prediction of stem cell mobilization and transplantation outcomes
+    dates: Postdoctoral
+    text: Developed deep learning models that predict mobilization in healthy donors from routine blood counts, with validation in more than 19,000 registry donors. Contributed to survival models based on longitudinal laboratory data in 500 allogeneic transplant recipients.
+  - title: Single-cell analysis of hematopoietic stem and progenitor cells
+    dates: Postdoctoral
+    text: Analyze interactions between stem and progenitor cells and the bone marrow with single-cell RNA sequencing, including the role of CCR2 in mobilization.
+  - title: Spatial transcriptomics of pancreatic ductal adenocarcinoma
+    dates: Postdoctoral
+    text: Contributed to spatial analysis of therapeutic resistance and tissue architecture in matched primary and metastatic tumors.
+  - title: Distributed computing for single-cell genomics
+    dates: Doctoral
+    text: Designed and built scSPARKL, a parallel framework for single-cell RNA-seq analysis using Apache Spark and Apache Parquet.
+  - title: Machine learning for Alzheimer's disease
+    dates: Project
+    text: Developed predictive models using PET and MRI data.
+
+funding: []
+
+honors:
+  - title: Honorable Mention, IU Cancer Research Day
+    place: For the poster "DeepMop", on deep learning prediction of hematopoietic stem cell mobilization
+    dates: "2025"
+  - title: Best Paper Award, InBiX 2021 (Indian Conference on Bioinformatics)
+    place: CSIR-NEIST, India
+    dates: "2021"
+  - title: National Eligibility Test (NET), Computer Science and Applications
+    place: University Grants Commission, India
+    dates: "2019"
+
+invited_talks: []
+
+presentations:
+  - title: "DeepMop: deep learning based hematopoietic stem cell mobilization outcome prediction (poster)"
+    place: IU Cancer Research Day, Indianapolis
+    dates: May 2025
+
+mentoring: []
+
+service:
+  - title: Peer reviewer
+    place: Communications Biology; Computers in Biology and Medicine; Future Generation Computer Systems; Journal of Medical Internet Research; IGI Global Scientific Publishing
+    dates: ""
+
+outreach: []
+memberships: []
+
+expertise:
+  - title: Programming
+    text: Python, R
+  - title: Genomics
+    text: Single-cell and spatial transcriptomics, differential expression, pathway enrichment
+  - title: Machine learning
+    text: Deep learning, transformer models for tabular data, attention-aware networks, survival modeling
+  - title: Computing
+    text: Apache Spark, Hadoop, Linux, high-performance computing
+  - title: Scientific communication
+    text: LaTeX, Inkscape, Adobe Illustrator, BioRender
+  - title: Languages
+    text: English, Urdu, Kashmiri
