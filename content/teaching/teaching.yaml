@@ -6,7 +6,7 @@ appointments:            # formal teaching posts
     place: Directorate of Information Technology and Support Systems, University of Kashmir
     dates: Apr 2023 – Oct 2023
 
-courses: []              # courses you have actually taught
+courses: [Operating System Design, Theory of Computation, Design and Analysis of Algorithms]              # courses you have actually taught
 guest_lectures: []
 workshops: []
 mentoring: []            # research mentoring and student supervision
