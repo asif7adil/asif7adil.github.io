@@ -2,6 +2,10 @@
 # type: publication | presentation | milestone | talk | award | software | position
 # date: "YYYY-MM-DD" or "YYYY-MM" or "YYYY"
 
+- data: "2026-10"
+  type: Poster
+  text: Abstract on Mobilization Strategy Shapes the Cellular and Transcriptional Landscape of Human HSCs accepted in TANDEM Meetings 2027
+  link: https://tandemmeetings.org/program/presentation/710629?segment=presentations&sort=upcoming&view=list&q=Asif
 - date: "2026-09"
   type: publication
   text: Machine learning models using longitudinal laboratory data to predict survival after allogeneic transplantation, published in *Cell Transplantation*.
